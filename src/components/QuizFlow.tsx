@@ -184,26 +184,12 @@ export function QuizFlow() {
                     <strong className="font-semibold text-slate-800">
                       metode belajarmu aja yang belum pas
                     </strong>
-                    . Jawab 8 pertanyaan singkat ini buat tahu apakah kamu tipe{" "}
+                    . Jawab pertanyaan singkat ini buat tahu apakah kamu tipe{" "}
                     <strong>Visual</strong>, <strong>Auditori</strong>, atau{" "}
                     <strong>Kinestetik</strong>, lengkap dengan tips singkatnya!
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-3 text-xs font-semibold text-slate-600 sm:text-sm">
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2">
-                    <Brain className="h-4 w-4 text-indigo-600" />8 Pertanyaan
-                    Singkat
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2">
-                    <Clock className="h-4 w-4 text-violet-600" />
-                    Cuma ~2 Menit
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2">
-                    <GraduationCap className="h-4 w-4 text-emerald-600" />
-                    Tanpa Login
-                  </span>
-                </div>
 
                 <div className="pt-2">
                   <button
@@ -464,7 +450,6 @@ export function QuizFlow() {
       </main>
 
       <footer className="border-t border-slate-200/70 bg-white/70 py-4 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()}{" "}
         <strong className="text-slate-700">belajarPas</strong> &bull; Kuis gaya
         belajar untuk siswa SMA &amp; mahasiswa.
       </footer>

@@ -32,11 +32,6 @@ export function Navbar({ onLogoClick }: NavbarProps) {
             </p>
           </div>
         </button>
-
-        <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-600 sm:inline-flex">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-          Kuis 8 Pertanyaan
-        </span>
       </div>
     </header>
   );

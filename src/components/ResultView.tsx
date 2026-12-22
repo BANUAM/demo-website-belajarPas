@@ -1,15 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Check,
-  CheckCircle2,
-  Copy,
-  Lightbulb,
-  RotateCcw,
-  Sparkles,
-  Wrench,
-} from "lucide-react";
+import { Check, Copy, Lightbulb, RotateCcw, Sparkles } from "lucide-react";
 import { QuizResult } from "@/types/quiz";
 
 interface ResultViewProps {
@@ -21,22 +13,20 @@ const BAR_COLORS: Record<string, string> = {
   visual: "bg-indigo-600",
   auditori: "bg-sky-500",
   kinestetik: "bg-orange-500",
-  analitis: "bg-emerald-500",
 };
 
 export function ResultView({ result, onRetake }: ResultViewProps) {
   const [copied, setCopied] = useState(false);
-  const { primaryPersona, secondaryPersona, breakdown } = result;
+  const { primaryPersona, breakdown } = result;
 
   const handleCopySummary = async () => {
     const summaryText = [
       `Hasil Kuis Gaya Belajar belajarPas`,
-      `Nama: ${result.name} (${result.educationLevel})`,
-      `Tipe Utama: ${primaryPersona.title} — ${primaryPersona.subtitle} (${result.matchPercentage}% Match)`,
-      `Kombinasi Sekunder: ${secondaryPersona.title}`,
+      `Nama: ${result.name}`,
+      `Gaya Belajar: ${primaryPersona.title} — ${primaryPersona.subtitle} (${result.matchPercentage}% Match)`,
       ``,
-      `Tips Cepat buat ${result.name}:`,
-      ...primaryPersona.tips.slice(0, 3).map((tip, idx) => `${idx + 1}. ${tip}`),
+      `Tips Singkat:`,
+      ...primaryPersona.tips.map((tip, idx) => `${idx + 1}. ${tip}`),
     ].join("\n");
 
     try {
@@ -65,7 +55,7 @@ export function ResultView({ result, onRetake }: ResultViewProps) {
                 {primaryPersona.badge}
               </span>
               <span className="rounded-full bg-black/20 px-3 py-1 text-xs font-medium">
-                {result.name} &bull; {result.educationLevel}
+                Halo, {result.name}!
               </span>
             </div>
 
@@ -91,101 +81,47 @@ export function ResultView({ result, onRetake }: ResultViewProps) {
               {result.matchPercentage}%
             </span>
             <span className="text-xs font-semibold uppercase tracking-wider text-white/85">
-              Skor Kecocokan
+              Kecocokan
             </span>
           </div>
         </div>
       </section>
 
-      {/* Breakdown + Strengths Grid */}
-      <div className="grid gap-6 md:grid-cols-2">
-        {/* 4-Style Breakdown */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-bold text-slate-900">
-            Komposisi Gaya Belajarmu
-          </h2>
-          <p className="mt-1 text-xs text-slate-500">
-            Berdasarkan 8 jawaban yang kamu pilih
-          </p>
+      {/* Breakdown 3 Gaya Belajar */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-bold text-slate-900">
+          Komposisi Gaya Belajarmu
+        </h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Berdasarkan 8 jawaban yang kamu pilih
+        </p>
 
-          <div className="mt-5 space-y-4">
-            {breakdown.map((item) => (
-              <div key={item.style} className="space-y-1.5">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-slate-700">
-                    {item.label}
-                  </span>
-                  <span className="font-mono text-xs font-bold text-slate-600">
-                    {item.percentage}% ({item.count}/8)
-                  </span>
-                </div>
-                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full transition-all duration-700 ${
-                      BAR_COLORS[item.style] ?? "bg-indigo-600"
-                    }`}
-                    style={{ width: `${Math.max(item.percentage, 6)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-5 rounded-2xl bg-slate-50 p-3.5 text-xs text-slate-600">
-            <span className="font-semibold text-slate-800">
-              Kombinasi Sekunder:
-            </span>{" "}
-            Kamu juga punya kecenderungan{" "}
-            <strong className="text-indigo-600">
-              {secondaryPersona.title}
-            </strong>{" "}
-            ({secondaryPersona.subtitle}).
-          </div>
-        </section>
-
-        {/* Strengths & Recommended Tools */}
-        <section className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Kekuatan Utama Kamu
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Modal andalan buat hadapi tugas &amp; ujian
-            </p>
-
-            <ul className="mt-4 space-y-3">
-              {primaryPersona.strengths.map((strength, idx) => (
-                <li
-                  key={idx}
-                  className="flex items-start gap-2.5 text-sm text-slate-700"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                  <span>{strength}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="mt-6 border-t border-slate-100 pt-5">
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <Wrench className="h-3.5 w-3.5 text-indigo-600" />
-              Rekomendasi Tools Belajar
-            </div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {primaryPersona.recommendedTools.map((tool) => (
-                <span
-                  key={tool}
-                  className="rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-700"
-                >
-                  {tool}
+        <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          {breakdown.map((item) => (
+            <div
+              key={item.style}
+              className="space-y-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-4"
+            >
+              <div className="flex items-center justify-between text-sm">
+                <span className="font-bold text-slate-800">{item.label}</span>
+                <span className="font-mono text-xs font-bold text-slate-600">
+                  {item.percentage}% ({item.count}/8)
                 </span>
-              ))}
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/70">
+                <div
+                  className={`h-full rounded-full transition-all duration-700 ${
+                    BAR_COLORS[item.style] ?? "bg-indigo-600"
+                  }`}
+                  style={{ width: `${Math.max(item.percentage, 8)}%` }}
+                />
+              </div>
             </div>
-          </div>
-        </section>
-      </div>
+          ))}
+        </div>
+      </section>
 
-      {/* Actionable Short Tips */}
+      {/* Tips Singkat */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
@@ -196,7 +132,7 @@ export function ResultView({ result, onRetake }: ResultViewProps) {
               Tips Singkat Biar Belajarmu Makin Maksimal
             </h2>
             <p className="text-xs text-slate-500">
-              Langsung praktikkan 4 langkah ini di sesi belajar berikutnya
+              Langsung coba praktikkan langkah ini di sesi belajar berikutnya
             </p>
           </div>
         </div>
@@ -219,8 +155,8 @@ export function ResultView({ result, onRetake }: ResultViewProps) {
       {/* Footer Actions */}
       <div className="flex flex-col-reverse items-stretch justify-between gap-3 sm:flex-row sm:items-center">
         <p className="text-center text-xs text-slate-500 sm:text-left">
-          Hasil tercatat untuk <span className="font-medium">{result.email}</span>{" "}
-          (ID: <span className="font-mono">{result.submissionId}</span>)
+          Ditampilkan untuk <span className="font-semibold">{result.name}</span>{" "}
+          ({result.email})
         </p>
 
         <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -237,7 +173,7 @@ export function ResultView({ result, onRetake }: ResultViewProps) {
             ) : (
               <>
                 <Copy className="h-4 w-4 text-indigo-600" />
-                Salin Ringkasan Hasil
+                Salin Ringkasan
               </>
             )}
           </button>
